@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoWork Space - Painel</title>
+  <link rel="stylesheet" href="css/styleUsuario.css">
+  <link rel="shortcut icon" href="img/icone-png.png" type="image/x-icon">
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>CoWork Space</h1>
+    <nav>
+      <a href="#salas" class="active">Salas</a>
+      <a href="#reservas">Minhas Reservas</a>
+      <a href="index.html" class="logout">Sair</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="salas" class="content-section">
+      <h2>Salas Disponíveis</h2>
+      <div class="salas-grid">
+        <div class="sala">
+          <img src="img/sala-premium.jpeg" alt="Sala 1">
+          <h3>Sala Premium</h3>
+          <p>8 pessoas R$ 120/dia</p>
+          <label>Escolher data:</label>
+          <input type="date" class="data-reserva">
+          <!-- <- usar classe, não id -->
+          <button class="reservar-btn">Reservar</button>
+        </div>
+
+        <div class="sala">
+          <img src="img/sala-executiva.jpeg" width="100px" alt="Sala 2">
+          <h3>Sala Colaborativa</h3>
+          <p>12 pessoas R$ 150/dia</p>
+          <label>Escolher data:</label>
+          <input type="date" class="data-reserva">
+          <button class="reservar-btn">Reservar</button>
+        </div>
+
+        <div class="sala">
+          <img src="img/sala-privativa.jpeg" width="100px" alt="Sala 3">
+          <h3>Sala Privativa</h3>
+          <p>2 pessoas R$ 80/dia</p>
+          <label>Escolher data:</label>
+          <input type="date" class="data-reserva">
+          <button class="reservar-btn">Reservar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservas" class="content-section hidden">
+      <h2>Minhas Reservas</h2>
+      <table id="tabela-reservas">
+        <thead>
+          <tr>
+            <th>Nome da Sala</th>
+            <th>Data da Reserva</th>
+            <th>Pagamento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="4" style="text-align:center; color:#777;">Nenhuma reserva feita ainda.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE PAGAMENTO -->
+  <div id="modalPagamento" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <span class="fechar" title="Fechar">&times;</span>
+
+      <!-- Título dinâmico -->
+      <h2 id="modalTitulo">Pagamento</h2>
+
+      <div class="tabs">
+          <div class="tab active" data-target="cartao">Cartão</div>
+          <div class="tab" data-target="pix">PIX</div>
+          <div class="tab" data-target="boleto">Boleto</div>
+      </div>
+
+      <!-- Cartão -->
+      <form id="cartao" class="active">
+          <label>Nome no Cartão</label>
+          <input type="text" placeholder="Ex: Mariana Souza" required>
+          <label>Número do Cartão</label>
+          <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" required>
+          <label>Validade (MM/AA)</label>
+          <input type="text" placeholder="12/27" maxlength="5" required>
+          <label>CVV</label>
+          <input type="text" placeholder="123" maxlength="3" required>
+          <button type="button" onclick="pagar('cartão')">Pagar com Cartão</button>
+      </form>
+
+      <!-- PIX -->
+      <form id="pix">
+          <p>Escaneie o QR Code abaixo para efetuar o pagamento:</p>
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=Pagamento%20PIX%20Teste" alt="QR Code PIX" style="display:block;margin:10px auto;">
+          <button type="button" onclick="pagar('pix')">Confirmar Pagamento PIX</button>
+      </form>
+
+      <!-- Boleto -->
+      <form id="boleto">
+          <p>Gerar boleto bancário de teste:</p>
+          <label>CPF</label>
+          <input type="text" placeholder="000.000.000-00" maxlength="14" required>
+          <button type="button" onclick="pagar('boleto')">Gerar Boleto</button>
+      </form>
+    </div>
+  </div>
+
+    <script src="js/scriptUsuario.js"></script>
+
+
+  <footer>
+    <p>© 2025 CoWork Space — Painel do Usuário</p>
+  </footer>
+
+</body>
+</html>

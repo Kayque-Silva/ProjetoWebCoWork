@@ -1,0 +1,358 @@
+/* ======== RESET BÁSICO ======== */
+/* Remove margens e espaçamentos padrões, define box-sizing
+   e aplica a fonte global "Poppins" a todos os elementos */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Faz o elemento <main> ocupar o espaço restante da tela
+   (útil em layouts com header e footer fixos) */
+main {
+  flex: 1;
+}
+
+/* ======== ESTILO GLOBAL ======== */
+/* Define a cor de fundo e a cor principal do texto */
+body {
+  background: #f4f5f7;
+  color: #2e2e2e;
+}
+
+/* ======== HEADER (CABEÇALHO) ======== */
+/* Cria um cabeçalho fixo no topo com título e menu */
+header {
+  background: #1e3a5f; /* azul escuro */
+  color: white;
+  display: flex; /* organiza o título e o menu lado a lado */
+  justify-content: space-between; /* título à esquerda, menu à direita */
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* sombra sutil */
+  padding: 15px 50px;
+  position: sticky; /* fixa no topo durante a rolagem */
+  top: 0;
+}
+
+/* Define o tamanho do título principal no header */
+header h1 {
+  font-size: 1.6em;
+  letter-spacing: 1px; /* espaçamento entre letras */
+}
+
+/* Links do menu (navegação) */
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s; /* efeito suave no hover */
+}
+
+/* Link ativo aparece com cor verde */
+nav a.active {
+  color: #00b8a9;
+}
+
+/* Link de sair (logout) em vermelho */
+nav a.logout {
+  color: #ff5252;
+}
+
+/* Ao passar o mouse, reduz um pouco a opacidade */
+nav a:hover {
+  opacity: 0.8;
+}
+
+/* ======== CONTEÚDO PRINCIPAL ======== */
+/* Centraliza o conteúdo e limita a largura máxima */
+main {
+  max-width: 1200px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+/* Seções dentro do conteúdo */
+.content-section {
+  display: block;
+  margin-bottom: 40px;
+}
+
+/* Classe usada para esconder seções (ex: abas ou telas) */
+.hidden {
+  display: none;
+}
+
+/* ======== GRID DE SALAS ======== */
+/* Cria um grid de cards responsivo que se ajusta automaticamente */
+.salas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* número de colunas se adapta ao tamanho da tela */
+  gap: 30px;
+  margin-top: 20px;
+}
+
+/* Card de sala */
+.sala {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  padding-bottom: 15px;
+}
+
+/* Imagem da sala */
+.sala img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover; /* garante que a imagem não distorça */
+}
+
+/* Título da sala */
+.sala h3 {
+  margin: 15px 0 5px;
+  text-align: center;
+}
+
+/* Textos e rótulos dentro do card */
+.sala p,
+.sala label {
+  text-align: center;
+  display: block;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+/* Campo de data de reserva */
+.data-reserva {
+  display: block;
+  margin: 0 auto 10px;
+  padding: 6px;
+  width: 287px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* Botão de reservar sala */
+.reservar-btn {
+  display: block;
+  margin: 0 auto;
+  background: #00b8a9;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+  width: 50%;
+}
+
+/* Efeito hover no botão */
+.reservar-btn:hover {
+  background: #00b8a9;
+}
+
+/* ======== TABELA DE RESERVAS ======== */
+#tabela-reservas {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  margin-top: 20px;
+}
+
+/* Células da tabela */
+#tabela-reservas th, 
+#tabela-reservas td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+/* Cabeçalho da tabela */
+#tabela-reservas th {
+  background: #1e3a5f;
+  color: white;
+  font-weight: 600;
+}
+
+/* Efeito de destaque ao passar o mouse nas linhas */
+#tabela-reservas tr:hover {
+  background: rgba(0,184,169,0.08);
+}
+
+/* Texto das células */
+#tabela-reservas td {
+  color: #333;
+}
+
+/* ======== FORMULÁRIO DE PAGAMENTO ======== */
+form#form-pagamento {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 400px;
+  margin: 0 auto; /* centraliza na tela */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Rótulos e botão */
+form#form-pagamento label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+form#form-pagamento button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #00b8a9;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+form#form-pagamento button:hover {
+  background: #00b8a9;
+}
+
+/* ======== MODAL (POP-UP) ======== */
+.modal {
+  display: none; /* começa oculto */
+  position: fixed;
+  z-index: 999; /* fica acima de tudo */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* fundo escuro translúcido */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Conteúdo interno do modal */
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+  animation: fadeIn 0.3s ease; /* animação de entrada */
+}
+
+/* Botão “X” de fechar o modal */
+.fechar {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #555;
+}
+
+/* ======== ABAS DO MODAL (LOGIN / CADASTRO) ======== */
+.tabs {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+}
+
+/* Cada aba (login/cadastro) */
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 8px;
+  background: #eee;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 0 4px;
+}
+
+/* Aba ativa fica colorida */
+.tab.active {
+  background: #00b8a9;
+  color: white;
+  font-weight: 600;
+}
+
+/* Esconde formulários inativos */
+form {
+  display: none;
+}
+
+/* Mostra apenas o formulário ativo */
+form.active {
+  display: block;
+}
+
+/* Campos de input e botão dentro do modal */
+input,
+button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+}
+
+/* Estilo padrão dos botões */
+button {
+  display: block;
+  margin: 0 auto;
+  background: #00b8a9;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+  width: 50%;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+/* ======== ANIMAÇÃO DO MODAL ======== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ======== FOOTER (RODAPÉ) ======== */
+footer {
+  background: #1e3a5f;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9em;
+  width: 100%;
+  left: 0;
+  position: fixed; /* Fica fixo na parte inferior */
+  bottom: 0;
+}
+
+/* ======== RESPONSIVIDADE ======== */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr; /* Empilha colunas */
+  }
+  header {
+    padding: 12px 18px; /* Reduz margens no header */
+  }
+  main {
+    padding: 0 12px; /* Menos espaçamento lateral */
+  }
+}

@@ -1,0 +1,588 @@
+/* ==============================================================
+   RESET BÁSICO
+   ==============================================================
+   Remove margens e espaçamentos padrões de todos os elementos,
+   define box-sizing moderno e aplica a fonte Poppins globalmente.
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Define cor de fundo geral e cor principal do texto */
+body {
+  background: #f4f5f7;
+  color: #2e2e2e;
+}
+
+/* ==============================================================
+   HEADER (CABEÇALHO FIXO)
+   ============================================================== */
+header {
+  background: #1e3a5f; /* Azul escuro institucional */
+  color: white;
+  display: flex; /* Layout flex para alinhar logo e menu */
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* sombra sutil */
+  position: sticky; /* fixa no topo durante a rolagem */
+  top: 0;
+  z-index: 1000; /* garante que o header fique acima de tudo */
+}
+
+header h1 {
+  font-size: 1.6em;
+  letter-spacing: 1px; /* espaçamento entre letras */
+}
+
+/* Estilo dos links do menu */
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s; /* efeito suave ao passar o mouse */
+}
+
+/* Muda a cor ao passar o mouse */
+nav a:hover {
+  color: #00b8a9;
+}
+
+/* ==============================================================
+   SEÇÃO DE LOGIN
+   ============================================================== */
+.form-section {
+  display: flex; /* divide imagem e formulário lado a lado */
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: #d9dee3;
+  gap: 500px; /* espaço entre imagem e formulário */
+}
+
+/* Imagem ao lado do formulário */
+.form-section img {
+  width: 600px;
+  border-radius: 8px;
+  box-shadow: rgba(0, 0, 0, 0.15) 0px 4px 12px;
+}
+
+/* Caixa do formulário */
+form {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+form h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #1e3a5f;
+}
+
+/* Campos de entrada */
+.input-box {
+  margin-bottom: 15px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #c5ccd3;
+  border-radius: 6px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+/* Efeito quando o campo está em foco */
+.input-box input:focus {
+  border-color: #00b8a9;
+}
+
+/* Área para links extras (ex: “esqueci a senha”) */
+.extra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  font-size: 0.9em;
+}
+
+/* Botão de enviar */
+button {
+  width: 100%;
+  padding: 10px;
+  background: #00b8a9;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+/* Efeito de hover */
+button:hover {
+  background: #00998d;
+}
+
+/* Link de cadastro */
+.register {
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* ==============================================================
+   SEÇÃO DE INTRODUÇÃO (HERO)
+   ============================================================== */
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 50px;
+  background-color: #fff;
+  gap: 40px;
+}
+
+/* Título e texto */
+.intro h2 {
+  font-size: 3.2em;
+  color: #1e3a5f;
+  margin-bottom: 20px;
+}
+
+.intro p {
+  font-size: 1.3em;
+  color: #555;
+  max-width: 500px;
+}
+
+/* Imagem da introdução */
+.intro img {
+  width: 800px;
+  height: 500px;
+  object-fit: cover; /* evita esticar */
+  border-radius: 12px;
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+}
+
+/* ==============================================================
+   SEÇÃO DE SALAS (CARDS)
+   ============================================================== */
+.salas-section {
+  padding: 60px 20px;
+  background: #f4f5f7;
+  text-align: center;
+}
+
+.salas-section h2 {
+  font-size: 2em;
+  color: #1e3a5f;
+  margin-bottom: 10px;
+}
+
+.salas-section h4 {
+  color: #555;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.salas-section p {
+  color: #555;
+  margin-bottom: 24px;
+}
+
+/* Grid responsivo dos cards */
+.salas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+  margin-top: 20px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Cada card (sala) */
+.sala {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(30, 58, 95, 0.06);
+  overflow: hidden;
+  transition: transform 0.35s, box-shadow 0.35s;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Efeito ao passar o mouse */
+.sala:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(30, 58, 95, 0.09);
+}
+
+/* thumb + efeito de zoom */
+.thumb {
+  overflow: hidden;
+  height: 220px;
+  position: relative;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+/* Zoom ao passar o mouse */
+.sala:hover .thumb img {
+  transform: scale(1.08);
+}
+
+/* Corpo do card */
+.sala-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;   /* centraliza conteúdo */
+  text-align: center;    /* centraliza texto */
+  flex: 1;
+}
+
+.sala-body h3 {
+  margin: 0;
+  color: #1e3a5f;
+  font-size: 1.15em;
+}
+
+/* Descrição da sala */
+.sala-body .descricao {
+  color: #555;
+  line-height: 1.5;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* features em estilo tags (centralizadas) */
+.lista-features {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-left: 0;
+  justify-content: center;
+}
+
+.lista-features li {
+  background: #f1fbf9;
+  color: #046a66;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+/* destaques (bullet points) */
+.destaques {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 6px;
+  color: #555;
+}
+
+.destaques li {
+  margin-bottom: 6px;
+  padding-left: 12px;
+  position: relative;
+}
+
+.destaques li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #00b8a9;
+  border-radius: 50%;
+  position: absolute;
+  left: 0;
+  top: 6px;
+}
+
+.acoes-sala {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  gap: 12px;
+}
+
+/* Botão “Reservar” */
+.btn-reservar {
+  background: #00b8a9;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.btn-reservar:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Sobre */
+.sobre-section {
+  background: #ffffff;
+  padding: 80px 60px;
+}
+
+/* Container flexível com texto e imagem */
+.sobre-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.sobre-texto {
+  flex: 1;
+  min-width: 300px;
+}
+
+/* Texto da seção */
+.sobre-texto h2 {
+  font-size: 2.2em;
+  color: #1e3a5f;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* Linha decorativa sob o título */
+.sobre-texto h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #00b8a9;
+  border-radius: 2px;
+  margin-top: 8px;
+}
+
+.sobre-texto p {
+  font-size: 1.1em;
+  color: #555;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.sobre-img {
+  flex: 1;
+  min-width: 300px;
+}
+
+.sobre-img img {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  object-fit: cover;
+}
+
+/* Footer (Contato, Como Chegar e redes sociais consolidadas) */
+footer {
+  background: #1e3a5f;
+  color: white;
+  text-align: left;
+  padding: 36px 20px;
+  font-size: 0.95em;
+  width: 100%;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  flex: 1;
+  min-width: 220px;
+}
+
+.footer-brand h3 {
+  margin-bottom: 8px;
+}
+
+.footer-brand p {
+  color: rgba(255,255,255,0.9);
+  max-width: 320px;
+}
+
+/* contatos e mapa */
+.footer-contacts {
+  display: flex;
+  gap: 18px;
+  min-width: 300px;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.contact-item {
+  background: rgba(255,255,255,0.04);
+  padding: 14px;
+  border-radius: 10px;
+  min-width: 220px;
+}
+
+.contact-item h4 {
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.contact-item p {
+  color: #e6f7f5;
+  margin: 6px 0;
+}
+
+/* botão do mapa */
+.contact-item a {
+  display: inline-block;
+  margin-top: 6px;
+  background: #00b8a9;
+  color: #06282a;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* redes sociais */
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.12s;
+}
+
+.socials a:hover {
+  background: #00b8a9;
+  color: #06282a;
+  transform: translateY(-3px);
+}
+
+footer p.copyright {
+  margin-top: 18px;
+  text-align: center;
+  color: rgba(255,255,255,0.85);
+}
+
+/* Modal */
+#login {
+  display: none;
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 0 10px #000;
+}
+
+.close-button {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Responsividade */
+@media (max-width: 1080px) {
+  .intro {
+    display: flex;
+    padding: 28px;
+    flex-direction: column;
+    align-items: center;
+  }
+  .intro-img img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+  .salas-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .thumb {
+    height: 180px;
+  }
+  .footer-inner {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .footer-contacts {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .contact-item a {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  header {
+    padding: 12px 18px;
+  }
+  main {
+    padding: 0 12px;
+  }
+}

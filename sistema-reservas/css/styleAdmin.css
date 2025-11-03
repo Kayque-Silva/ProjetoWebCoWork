@@ -1,0 +1,287 @@
+/* RESET E BASE ---------------------------------------------------- */
+/* Remove margens e espaçamentos padrões, e define uma fonte global */
+* {
+  box-sizing: border-box; /* Faz com que padding e bordas não aumentem o tamanho total dos elementos */
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif; /* Fonte moderna e legível */
+}
+
+/* Define a cor de fundo e de texto padrão do corpo da página */
+body {
+  background: #f4f5f7;
+  color: #2e2e2e;
+}
+
+/* HEADER ----------------------------------------------------------- */
+/* Cabeçalho fixo no topo com espaçamento e sombra */
+header {
+  background: #1e3a5f; /* Azul escuro profissional */
+  color: white;
+  display: flex; /* Layout em linha para o título e o menu */
+  justify-content: space-between; /* Espaço entre o título e os links */
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+  padding: 15px 50px;
+  position: sticky; /* Fixa o header no topo ao rolar */
+  top: 0;
+}
+
+/* Estilo do título do cabeçalho */
+header h1 {
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+}
+
+/* Links de navegação do menu */
+nav a {
+  color: white;
+  margin: 0 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.3s; /* Suaviza o hover */
+}
+
+/* Link ativo fica em verde */
+nav a.active {
+  color: #00b8a9;
+}
+
+/* Link de logout com vermelho */
+nav a.logout {
+  color: #ff5252;
+}
+
+/* CONTEÚDO PRINCIPAL ----------------------------------------------- */
+/* Centraliza o conteúdo e define margens laterais */
+main {
+  max-width: 1200px; /* Largura máxima para telas grandes */
+  margin: 28px auto;
+  padding: 0 20px;
+}
+
+/* GRID PRINCIPAL --------------------------------------------------- */
+/* Define layout com duas colunas: conteúdo + painel lateral */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 360px; /* Coluna flexível + coluna fixa */
+  gap: 24px;
+  align-items: start;
+}
+
+/* CARTÕES E CONTEÚDOS ---------------------------------------------- */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(20, 20, 30, 0.06); /* Leve elevação */
+}
+
+/* Título dentro de cada card */
+.card h2 {
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+/* FILTROS E BOTÕES ------------------------------------------------- */
+/* Área de filtros (ex: busca, datas, seleções) */
+.filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap; /* Permite quebrar linha em telas menores */
+}
+
+/* Rótulos dos filtros */
+.filters label {
+  font-size: 0.9rem;
+  color: #555;
+  margin-right: 6px;
+}
+
+/* Campos de input e select */
+.filters input[type="date"],
+.filters select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* Botões padrões */
+.btn {
+  background: #00b8a9;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Botão “ghost” (contorno) */
+.btn.ghost {
+  background: transparent;
+  color: #00b8a9;
+  border: 1px solid #00b8a9;
+}
+
+/* TABELAS ----------------------------------------------------------- */
+/* Tabelas ocupam toda a largura */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+/* Células da tabela */
+th, td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Cabeçalhos da tabela */
+th {
+  color: #666;
+  font-weight: 600;
+}
+
+/* Linha com hover */
+tbody tr:hover {
+  background: #fbfdff;
+}
+
+/* STATUS (ex: pago, pendente) -------------------------------------- */
+.status {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: inline-block;
+}
+
+/* Status pago (verde) */
+.status.pago {
+  background: #e6f7ee;
+  color: #0a8a4a;
+}
+
+/* Status aguardando (amarelo) */
+.status.aguardando {
+  background: #fff7e6;
+  color: #b36b00;
+}
+
+/* TOTAIS E RESUMO --------------------------------------------------- */
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Cada bloco de total */
+.total-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f7fafc;
+}
+
+.total-item strong {
+  font-size: 1.02rem;
+}
+
+/* Estilo dos itens de resumo de pagamentos */
+#resumo-pagamentos > div {
+  margin-bottom: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* FOOTER ----------------------------------------------------------- */
+footer {
+  background: #1e3a5f;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9em;
+  width: 100%;
+  left: 0;
+  position: fixed;
+  bottom: 0;
+}
+
+/* 📱 MEDIA QUERY ÚNICA PARA RESPONSIVIDADE -------------------------- */
+/* Tudo que estiver aqui vale para telas de até 1080px de largura */
+@media (max-width: 1080px) {
+
+  /* GRID GERAL */
+  .grid {
+    grid-template-columns: 1fr; /* Empilha colunas (layout de uma só coluna) */
+  }
+
+  /* HEADER */
+  header {
+    flex-direction: column; /* Coloca o título e menu um abaixo do outro */
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 18px;
+  }
+
+  header h1 {
+    font-size: 1.3rem; /* Título menor */
+  }
+
+  nav a {
+    margin: 6px 0;
+    font-size: 0.9rem;
+    display: block; /* Links empilhados */
+  }
+
+  /* CONTEÚDO PRINCIPAL */
+  main {
+    padding: 0 12px;
+    margin: 16px auto;
+  }
+
+  /* FILTROS */
+  .filters {
+    flex-direction: column; /* Campos um abaixo do outro */
+    align-items: stretch;
+  }
+
+  .filters select,
+  .filters input[type="date"] {
+    width: 100%; /* Inputs ocupam toda a largura */
+  }
+
+  /* BOTÕES */
+  .btn {
+    width: 100%; /* Botões se ajustam ao tamanho do container */
+    text-align: center;
+    padding: 10px;
+    font-size: 1rem;
+  }
+
+  /* TABELAS */
+  table {
+    font-size: 0.85rem; /* Texto menor para caber melhor */
+  }
+
+  th, td {
+    padding: 6px 4px;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative; /* Impede sobreposição no mobile */
+    padding: 20px 0;
+    font-size: 0.85rem;
+  }
+}

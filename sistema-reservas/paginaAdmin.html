@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Painel Admin - CoWork Space</title>
+    <link rel="stylesheet" href="css/styleAdmin.css" />
+    <link rel="shortcut icon" href="img/icone-png.png" type="image/x-icon">
+  </head>
+  <body>
+    <header>
+      <h1>CoWork Space — Painel Admin</h1>
+      <nav>
+        <a href="#" class="active">Dashboard</a>
+        <a href="index.html" class="logout">Sair</a>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <div class="grid">
+          <div class="card">
+            <h2>Reservas — Quem Alugou</h2>
+
+            <div class="filters">
+              <label for="filtro-data">Filtrar por data:</label>
+              <input id="filtro-data" type="date" />
+              <select id="filtro-sala">
+                <option value="">Todas as salas</option>
+              </select>
+              <button id="btn-limpar" class="btn ghost">Limpar</button>
+            </div>
+
+            <div style="overflow: auto; max-height: 420px">
+              <table id="tabela-reservas">
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Horário</th>
+                    <th>Sala</th>
+                    <th>Cliente</th>
+                    <th>Pagamento</th>
+                    <th style="text-align: right">Valor (R$)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="card">
+            <h2>Financeiro</h2>
+
+            <div class="totals">
+              <div class="total-item">
+                <span>Arrecadado hoje</span
+                ><strong id="total-hoje">R$ 0,00</strong>
+              </div>
+              <div class="total-item">
+                <span>Arrecadado no mês</span
+                ><strong id="total-mes">R$ 0,00</strong>
+              </div>
+              <div class="total-item">
+                <span>Reservas do dia</span><strong id="count-dia">0</strong>
+              </div>
+              <div class="total-item">
+                <span>Reservas do mês</span><strong id="count-mes">0</strong>
+              </div>
+            </div>
+
+            <hr
+              style="margin: 12px 0; border: none; border-top: 1px solid #eee"
+            />
+
+            <h3 style="margin: 8px 0 10px; font-size: 0.95rem; color: #555">
+              Resumo por pagamento
+            </h3>
+            <div id="resumo-pagamentos"></div>
+
+            <button
+              id="btn-exportar"
+              class="btn"
+              style="margin-top: 12px; width: 100%"
+            >
+              Exportar CSV
+            </button>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/scriptAdmin.js"></script>
+
+    <footer>
+      <p>© 2025 CoWork Space — Painel Administrativo</p>
+    </footer>
+  </body>
+</html>
